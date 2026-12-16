@@ -11,7 +11,7 @@ services:
     volumes:
       - ./mysql-data:/var/lib/mysql
       # 启动时自动执行建表脚本
-      - ./src/main/resources/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - ./dcp-backend/src/main/resources/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
 
   # ==================== Redis ====================
   redis:
@@ -32,7 +32,9 @@ services:
 
   # ==================== Java 后端 ====================
   dcp-app:
-    build: .
+    build:
+      context: ./dcp-backend
+      dockerfile: Dockerfile
     container_name: dcp-backend
     ports:
       - "8080:8080"
@@ -47,7 +49,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
       SPRING_REDIS_HOST: redis
       SPRING_REDIS_PORT: 6379
-#      SPRING_REDIS_PASSWORD: ${REDIS_PASSWORD:}
+      #      SPRING_REDIS_PASSWORD: ${REDIS_PASSWORD:}
       SPRING_RABBITMQ_HOST: rabbitmq
       SPRING_RABBITMQ_PORT: 5672
       SPRING_RABBITMQ_USERNAME: guest
