@@ -29,7 +29,7 @@ public class Knife4jConfig {
                 .apiInfo(new ApiInfoBuilder()
                         .title("数字化耗材管控平台 (DCP) - API 文档")
                         .description("提供高并发耗材管理、领用审批、权限校验的后端接口支撑。")
-                        .contact(new Contact("你的名字", "https://github.com/your-link", "your-email@qq.com"))
+                        .contact(new Contact("GitHub ID : rezerofgit", "https://github.com/rezerofgit", "rezerofai2333@gmail.com"))
                         .version("V1.0")
                         .build())
                 .select()
