@@ -8,7 +8,7 @@ services:
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
       MYSQL_DATABASE: dcp
     volumes:
-      - ./mysql-data:/var/lib/mysql
+      - mysql_data:/var/lib/mysql
       - ./dcp-backend/src/main/resources/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
@@ -73,3 +73,6 @@ services:
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
       DCP_JWT_SECRET: ${DCP_JWT_SECRET}
     restart: unless-stopped
+
+volumes:
+  mysql_data:
