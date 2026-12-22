@@ -76,5 +76,17 @@ services:
       DCP_JWT_SECRET: ${DCP_JWT_SECRET}
     restart: unless-stopped
 
+  dcp-frontend:
+    build:
+      context: ./dcp-frontend
+      dockerfile: Dockerfile
+    image: dcp-frontend:local
+    container_name: dcp-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - dcp-app
+    restart: unless-stopped
+
 volumes:
   mysql_data:
